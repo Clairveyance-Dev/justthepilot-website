@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Ealing — Flight Instructor | Just The Pilot</title>
+<meta name="description" content="Ryan Ealing, CFI / AGI / IGI in Los Angeles. Flight training, flight reviews, checkride prep and ground school, from 2,070 hours of real-world operations.">
+<link rel="canonical" href="https://justthepilot.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ryan Ealing — Flight Instructor">
+<meta property="og:description" content="CFI / AGI / IGI in Los Angeles. 2,070 hours, 30+ ocean crossings, a clean record for all of it.">
+<meta property="og:image" content="https://justthepilot.com/img/hero-da42-pacific.jpg">
+<meta property="og:url" content="https://justthepilot.com/">
+<meta name="theme-color" content="#0E1A24">
+
+<!-- justthepilot.com - Ryan Ealing, CFI. Build notes are kept out of the
+     served page on purpose; see the project README. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0E1A24;          /* deep slate — deliberately NOT FlyRegs navy */
+  --ink-2:#172835;
+  --paper:#FFFFFF;
+  --mist:#F3F6F8;
+  --line:#DCE4EA;
+  --body:#41535F;
+  --accent:#D97A28;       /* horizon amber, picked off the sunset frames */
+  --sky:#2E7FB8;
+  --max:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--body);background:var(--paper);
+     -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+h1,h2,h3,.dsp{font-family:'Archivo',system-ui,sans-serif;color:var(--ink);line-height:1.08;letter-spacing:-0.02em}
+
+/* ── nav ─────────────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,26,36,0.92);
+     backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav .brand{font-family:'Archivo';font-weight:800;font-size:17px;color:#fff;letter-spacing:0.01em;
+            text-decoration:none;white-space:nowrap}
+.nav .brand span{color:var(--accent)}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav a.lnk{color:#C4D2DC;text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.nav a.lnk:hover{color:#fff}
+@media(max-width:780px){ .nav ul{display:none} }
+
+/* ── hero ────────────────────────────────────────────────────────────── */
+.hero{position:relative;background:var(--ink);min-height:min(88vh,760px);display:flex;align-items:flex-end}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.62}
+.hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(14,26,36,0.55) 0%,rgba(14,26,36,0.25) 38%,rgba(14,26,36,0.93) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:110px;padding-bottom:64px;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:'Archivo';font-weight:700;
+        font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.kicker b{color:#fff;font-weight:700}
+.hero h1{font-size:clamp(44px,9vw,92px);font-weight:900;color:#fff;margin-bottom:10px}
+.hero .tag{font-family:'Archivo';font-weight:600;font-size:clamp(20px,3.4vw,30px);
+           color:var(--accent);margin-bottom:22px;letter-spacing:-0.01em}
+.hero p.lede{font-size:clamp(16px,2vw,19.5px);color:#D3DEE6;max-width:660px;margin-bottom:32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;text-decoration:none;
+     font-weight:700;font-size:16px;transition:transform .15s ease,background .15s ease}
+.btn-a{background:var(--accent);color:#13202B}
+.btn-a:hover{background:#E98C3C;transform:translateY(-1px)}
+.btn-b{border:1.5px solid rgba(255,255,255,0.4);color:#fff}
+.btn-b:hover{background:rgba(255,255,255,0.1)}
+
+/* ── generic section ─────────────────────────────────────────────────── */
+section{padding:84px 0}
+.sec-k{font-family:'Archivo';font-weight:700;font-size:12.5px;letter-spacing:0.2em;
+       text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-bottom:18px}
+.sec-lede{font-size:clamp(16px,1.9vw,18.5px);max-width:640px;margin-bottom:46px}
+.alt{background:var(--mist)}
+.dark{background:var(--ink);color:#C4D2DC}
+.dark h2,.dark h3{color:#fff}
+
+/* ── instruction cards ───────────────────────────────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:22px}
+/* six cards: force 3+3 on wide screens, otherwise auto-fit leaves a ragged 4+2 */
+@media(min-width:1000px){ .cards{grid-template-columns:repeat(3,1fr)} }
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 26px}
+.card .ic{width:36px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:18px}
+.card h3{font-size:19.5px;font-weight:700;margin-bottom:9px}
+.card p{font-size:15.5px}
+
+/* ── numbers ─────────────────────────────────────────────────────────── */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;
+      background:rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;margin-bottom:28px}
+.num{background:var(--ink);padding:28px 22px}
+.num b{display:block;font-family:'Archivo';font-weight:800;font-size:clamp(30px,4.4vw,42px);
+       color:#fff;line-height:1;margin-bottom:8px;letter-spacing:-0.02em}
+.num span{font-size:13px;letter-spacing:0.09em;text-transform:uppercase;color:#8FA6B6;font-weight:600}
+/* five stats in a two-column phone grid leaves a blank cell - let the odd
+   one out run full width instead */
+@media(max-width:620px){ .nums .num:last-child:nth-child(odd){grid-column:1/-1} }
+.safety{display:flex;gap:14px;align-items:flex-start;border-left:3px solid var(--accent);
+        padding:4px 0 4px 20px;max-width:660px}
+.safety p{font-size:16.5px;color:#C9D7E0}
+.safety p b{color:#fff}
+
+/* ── story ───────────────────────────────────────────────────────────── */
+.story{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){ .story{grid-template-columns:1fr;gap:34px} }
+.story p{margin-bottom:17px;font-size:16.5px}
+.story .yr{font-family:'Archivo';font-weight:800;font-size:14px;letter-spacing:0.14em;
+           color:var(--accent);margin-bottom:12px}
+.shots{display:grid;gap:16px}
+.shots img{border-radius:12px;width:100%;max-height:420px;object-fit:cover}
+.cap{font-size:13px;color:#7E909C;margin-top:7px}
+
+/* ── aircraft table ──────────────────────────────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;font-size:16px;max-width:620px}
+.tbl th{text-align:left;font-family:'Archivo';font-weight:700;font-size:12.5px;letter-spacing:0.12em;
+        text-transform:uppercase;color:#7E909C;padding:0 0 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:13px 0;border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-weight:600;color:var(--ink)}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ── list blocks ─────────────────────────────────────────────────────── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+@media(max-width:780px){ .two{grid-template-columns:1fr;gap:30px} }
+.plain{list-style:none}
+.plain li{padding:11px 0 11px 24px;position:relative;border-bottom:1px solid var(--line);font-size:16px}
+.plain li:last-child{border-bottom:0}
+.plain li::before{content:"";position:absolute;left:0;top:20px;width:11px;height:2px;background:var(--accent)}
+h3.blk{font-size:20px;font-weight:700;margin-bottom:8px}
+
+/* ── contact ─────────────────────────────────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-top:34px}
+.cc{border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:26px}
+.cc span{display:block;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;
+         color:#8FA6B6;font-weight:600;margin-bottom:10px}
+.cc a,.cc p{font-family:'Archivo';font-weight:700;font-size:21px;color:#fff;text-decoration:none;
+            word-break:break-word}
+.cc a:hover{color:var(--accent)}
+
+/* ── footer ──────────────────────────────────────────────────────────── */
+footer{background:#0A131B;color:#7E909C;padding:46px 0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer a{color:#AFC0CC;text-decoration:none}
+footer a:hover{color:#fff}
+.disclaim{font-size:13px;color:#5E707C;margin-top:14px;max-width:760px;line-height:1.55}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Just<span>The</span>Pilot</a>
+    <ul>
+      <li><a class="lnk" href="#instruction">Instruction</a></li>
+      <li><a class="lnk" href="#experience">Experience</a></li>
+      <li><a class="lnk" href="#windward">Windward</a></li>
+      <li><a class="lnk" href="#aircraft">Aircraft</a></li>
+      <li><a class="lnk" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero" id="top">
+  <img class="bg" src="img/hero-da42-pacific.jpg" alt="A Diamond DA42 in cruise high over the Pacific">
+  <div class="wrap">
+    <div class="kicker"><b>CFI</b> · <b>AGI</b> · <b>IGI</b> &nbsp;—&nbsp; Los Angeles</div>
+    <h1>Ryan Ealing</h1>
+    <div class="tag">Just the pilot.</div>
+    <p class="lede">Flight instruction from 2,070 hours of real operations — thirty-plus ocean
+       crossings, 850 hours behind turboprops, and a clean record for every one of them.</p>
+    <div class="cta">
+      <a class="btn btn-a" href="tel:+18186480642">(818)&nbsp;648-0642</a>
+      <a class="btn btn-b" href="#instruction">What I teach</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ INSTRUCTION ═══════════════ -->
+<section id="instruction">
+  <div class="wrap">
+    <div class="sec-k">Instruction</div>
+    <h2>What I can sign off</h2>
+    <p class="sec-lede">Certificated flight instructor, advanced ground instructor and
+       instrument ground instructor — flight training, ground school and the written-test
+       endorsements that go with them.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"></div>
+        <h3>Private &amp; Commercial</h3>
+        <p>Primary flight training through the commercial certificate, single and
+           multi-engine, in glass or steam.</p>
+      </div>
+      <div class="card">
+        <div class="ic"></div>
+        <h3>Flight reviews</h3>
+        <p>The 61.56 flight review — flown as a useful couple of hours rather than a
+           box to tick.</p>
+      </div>
+      <div class="card">
+        <div class="ic"></div>
+        <h3>Checkride prep</h3>
+        <p>Oral and flight preparation against the ACS the examiner will actually
+           be using, not a generic syllabus.</p>
+      </div>
+      <div class="card">
+        <div class="ic"></div>
+        <h3>Ground school</h3>
+        <p>Private and instrument ground instruction, one-to-one or in a small
+           group, in person or remote.</p>
+      </div>
+      <div class="card">
+        <div class="ic"></div>
+        <h3>Written endorsements</h3>
+        <p>AGI and IGI endorsements for the FAA knowledge tests, once you're
+           genuinely ready to pass them.</p>
+      </div>
+      <div class="card">
+        <div class="ic"></div>
+        <h3>Complex &amp; high-performance</h3>
+        <p>High-altitude, high-performance and complex endorsements, plus
+           transition into technically advanced aircraft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NUMBERS ═══════════════ -->
+<section class="dark" id="experience">
+  <div class="wrap">
+    <div class="sec-k">Experience</div>
+    <h2>By the numbers</h2>
+    <p class="sec-lede" style="color:#A9BDCA">Commercial ASEL and AMEL, instrument rated.
+       Most of it earned moving aircraft that belonged to somebody else, a long way from home.</p>
+    <div class="nums">
+      <div class="num"><b>2,070</b><span>Total time</span></div>
+      <div class="num"><b>2,015</b><span>Pilot in command</span></div>
+      <div class="num"><b>1,130</b><span>Multi-engine</span></div>
+      <div class="num"><b>850</b><span>Turboprop</span></div>
+      <div class="num"><b>30+</b><span>Ocean crossings</span></div>
+    </div>
+    <div class="nums">
+      <div class="num"><b>585</b><span>IFR</span></div>
+      <div class="num"><b>122</b><span>Actual IMC</span></div>
+      <div class="num"><b>1,072</b><span>XC as PIC</span></div>
+      <div class="num"><b>102</b><span>Night</span></div>
+      <div class="num"><b>750+</b><span>Skydives</span></div>
+    </div>
+    <div class="safety">
+      <p><b>A 100% lifetime safety record.</b> No accidents, no incidents, no violations and
+         no enforcement actions — across every hour above, including thirty-plus oceanic
+         deliveries of other people's multi-million-dollar aeroplanes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WINDWARD ═══════════════ -->
+<section id="windward">
+  <div class="wrap">
+    <div class="sec-k">Where the hours came from</div>
+    <h2>Windward Aviation</h2>
+    <div class="story">
+      <div>
+        <div class="yr">2009 — 2018 · CO-FOUNDER, COO &amp; PILOT</div>
+        <p>Windward Aviation ferried, delivered, recovered and moved aircraft anywhere
+           in the world — for manufacturers and their dealers, for corporate owners, and
+           for government and military customers.</p>
+        <p>I co-founded it, ran operations as COO, and flew the missions. More than
+           thirty transoceanic delivery flights as pilot in command, Atlantic and
+           Pacific, as the final authority for the aircraft, the crew and whether the
+           leg went at all.</p>
+        <p>The work behind each of those was the part nobody photographs: international
+           routing and overflight permits, oceanic clearances and HF, fuel logistics in
+           places that take cash, weather analysis across three days and four
+           continents, and a contingency for every one of those that didn't hold.</p>
+        <p>The company was sold in 2018. Nine years, no incidents.</p>
+      </div>
+      <div class="shots">
+        <div>
+          <img src="img/reef-from-the-wing.jpg" alt="A reef and atoll seen from the wing in cruise" loading="lazy">
+          <div class="cap">Somewhere in the middle of a Pacific delivery leg.</div>
+        </div>
+        <div>
+          <img src="img/barons-tropical-ramp.jpg" alt="Two Beechcraft Barons parked on a tropical ramp beneath a mountain" loading="lazy">
+          <div class="cap">Two Barons, a long way into a ferry.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GALLERY BAND ═══════════════ -->
+<section class="alt" style="padding:0">
+  <img src="img/sunset-climb.jpg" alt="An aircraft silhouetted against towering sunset cloud"
+       style="width:100%;height:min(46vh,420px);object-fit:cover" loading="lazy">
+</section>
+
+<!-- ═══════════════ AIRCRAFT ═══════════════ -->
+<section id="aircraft">
+  <div class="wrap">
+    <div class="sec-k">Aircraft</div>
+    <h2>Type time</h2>
+    <p class="sec-lede">Where the turbine and multi-engine hours sit.</p>
+    <table class="tbl">
+      <thead><tr><th>Type</th><th class="n">PIC</th><th class="n">Total</th></tr></thead>
+      <tbody>
+        <tr><td>DHC-6 Twin Otter</td><td class="n">670</td><td class="n">670</td></tr>
+        <tr><td>Beechcraft Baron BE58</td><td class="n">294</td><td class="n">294</td></tr>
+        <tr><td>Cessna 208 Caravan</td><td class="n">113</td><td class="n">113</td></tr>
+        <tr><td>Diamond DA42 Twin Star</td><td class="n">87</td><td class="n">87</td></tr>
+        <tr><td>King Air BE9L / BE10</td><td class="n">43</td><td class="n">43</td></tr>
+        <tr><td>Short SC7 Skyvan</td><td class="n">23</td><td class="n">23</td></tr>
+        <tr><td>Aero L-39 Albatros</td><td class="n">—</td><td class="n">7</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════ BEYOND ═══════════════ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-k">The rest of it</div>
+    <h2>Beyond the right seat</h2>
+    <div class="two" style="margin-top:34px">
+      <div>
+        <h3 class="blk">Flying for other people</h3>
+        <ul class="plain">
+          <li><b>Volunteer pilot</b> — LIGA International and Angel Flight, humanitarian medical air transport (2009–2011)</li>
+          <li><b>Civil Air Patrol</b> — Search &amp; Rescue Commendation</li>
+          <li><b>Jump pilot</b> — Desert Sands and Skydive Spaceland, turbine operations in a high-cycle environment (2015–2017)</li>
+          <li><b>President</b> — A&amp;E Flight Group, four aircraft and 150+ members (2009–2011)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="blk">Credentials &amp; community</h3>
+        <ul class="plain">
+          <li>Commercial ASEL &amp; AMEL, instrument rated</li>
+          <li>High-altitude, high-performance and complex endorsements · TAA / G1000 / NXi</li>
+          <li>FCC Restricted Radiotelephone Operator Permit</li>
+          <li>Member of NAFI, SAFE and AOPA</li>
+          <li>Skydive jumpmaster — 750+ jumps, instructor rating</li>
+          <li>B.S. Business Communications, Texas Tech University — cum laude</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FLYREGS ═══════════════ -->
+<section>
+  <div class="wrap">
+    <div class="story">
+      <div>
+        <div class="sec-k">Also</div>
+        <h2 style="font-size:clamp(26px,3.6vw,36px)">I built the reg library I wanted</h2>
+        <p style="font-size:16.5px;margin-bottom:17px">Nine years of chasing a current
+           Advisory Circular across three PDFs convinced me somebody should fix it, so I did.
+           <b>FlyRegs</b> puts the FAA's entire regulatory library in your pocket — every
+           regulation, directive and guidance document the FAA publishes, searchable,
+           cross-referenced and always current.</p>
+        <p style="font-size:16.5px;margin-bottom:26px">The regulations themselves are free
+           to read and search, with no account.</p>
+        <a class="btn btn-a" href="https://apps.apple.com/app/id6785706782"
+           target="_blank" rel="noopener">FlyRegs on the App Store</a>
+      </div>
+      <div class="shots">
+        <img src="img/high-over-water.jpg" alt="High cruise over open water with an island on the horizon" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="dark" id="contact">
+  <div class="wrap">
+    <div class="sec-k">Contact</div>
+    <h2>Let's go flying</h2>
+    <p class="sec-lede" style="color:#A9BDCA">Primary training, a flight review, a checkride
+       that's creeping up, or a written you want to stop putting off — call or write.</p>
+    <div class="contact-grid">
+      <div class="cc">
+        <span>Phone</span>
+        <a href="tel:+18186480642">(818)&nbsp;648-0642</a>
+      </div>
+      <div class="cc">
+        <span>Email</span>
+        <a href="mailto:ryan@justthepilot.com">ryan@justthepilot.com</a>
+      </div>
+      <div class="cc">
+        <span>Based</span>
+        <p>Los Angeles, CA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; 2026 Ryan Ealing · Los Angeles, CA</div>
+    <div>
+      <a href="tel:+18186480642">(818) 648-0642</a> &nbsp;·&nbsp;
+      <a href="mailto:ryan@justthepilot.com">ryan@justthepilot.com</a> &nbsp;·&nbsp;
+      <a href="https://apps.apple.com/app/id6785706782" target="_blank" rel="noopener">FlyRegs</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="disclaim">Flight instruction is provided by Ryan Ealing as an independent
+      certificated flight instructor. Hours and type time as logged; current as of
+      November 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
